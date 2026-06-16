@@ -1,0 +1,982 @@
+/* ══════════════════════════════════════════
+   F1 HUB — App.css
+   All component-level styles
+══════════════════════════════════════════ */
+
+/* ── NAVBAR ── */
+.f1-nav {
+  background: #111;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+}
+.nav-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+.nav-site-name {
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+.nav-next-label {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.nav-timer {
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+}
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ── SHARED BUTTONS ── */
+.btn-outline {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 6px 14px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-outline:hover {
+  background: white;
+  color: #111;
+}
+.btn-danger {
+  background: var(--primary);
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-danger:hover {
+  background: #c00500;
+}
+.btn-light {
+  background: white;
+  border: none;
+  color: #111;
+  padding: 6px 12px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-light:hover {
+  opacity: 0.85;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0a
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e10600' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(225, 6, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 20px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  animation: fadeInUp 1.2s ease both;
+}
+.hero h1 span {
+  color: var(--primary);
+}
+.hero p {
+  color: #aaa;
+  font-size: 18px;
+  margin-top: 12px;
+  animation: fadeInUp 1.4s ease both;
+}
+.hero-cta {
+  margin-top: 32px;
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 14px 40px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  animation: fadeInUp 1.6s ease both;
+  transition: background 0.2s;
+  font-family: 'Titillium Web', sans-serif;
+}
+.hero-cta:hover {
+  background: #c00500;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION HEADING ── */
+.section-heading {
+  text-align: center;
+  margin: 50px 0 25px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  font-family: 'Titillium Web', sans-serif;
+  color: var(--text-color);
+}
+
+/* ── ACCORDION (Race Calendar) ── */
+.accordion-wrap {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  padding: 0 20px;
+}
+.acc-item {
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+}
+.acc-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text-color);
+  padding: 16px 20px;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: 'Titillium Web', sans-serif;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+.acc-btn.open {
+  background: var(--primary);
+  color: white;
+}
+.acc-arrow {
+  font-size: 12px;
+  transition: transform 0.3s;
+  display: inline-block;
+}
+.acc-arrow.open {
+  transform: rotate(180deg);
+}
+.acc-body {
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 16px 20px;
+  font-size: 15px;
+  line-height: 1.8;
+  border-top: 1px solid var(--border);
+  animation: fadeInUp 0.2s ease;
+}
+
+/* ── BOOKING SECTION ── */
+.booking-section {
+  background: var(--bg-color);
+  padding: 60px 0 80px;
+  position: relative;
+}
+.booking-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--primary);
+}
+.booking-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  margin-bottom: 14px;
+}
+.booking-header h2 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+  color: var(--text-color);
+}
+.booking-header p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Steps */
+.booking-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 40px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.step.active {
+  color: var(--text-color);
+}
+.step-num {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.step.active .step-num {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+.step-line {
+  width: 40px;
+  height: 1px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+/* Booking layout */
+.booking-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .booking-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+.booking-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  padding: 24px;
+}
+.form-block-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-block-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.f1-input {
+  width: 100%;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  color: var(--text-color);
+  padding: 12px 14px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 12px;
+  display: block;
+}
+.f1-input:focus {
+  border-bottom-color: var(--primary);
+  background: var(--card-bg);
+}
+.f1-input::placeholder {
+  color: var(--muted);
+}
+.f1-select {
+  width: 100%;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  color: var(--text-color);
+  padding: 12px 14px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e10600' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  transition: border-color 0.2s;
+}
+.f1-select:focus {
+  border-bottom-color: var(--primary);
+}
+.f1-select option {
+  background: #1a1a1a;
+  color: white;
+}
+
+/* Day picker */
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.day-pill-label {
+  display: block;
+  text-align: center;
+  padding: 12px 6px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  color: var(--muted);
+}
+.day-pill-label:hover {
+  border-color: var(--primary);
+  color: var(--text-color);
+}
+.day-pill-label.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+.day-sub {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+  display: block;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+/* Ticket cards */
+.booking-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ticket-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid transparent;
+  padding: 20px 22px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.ticket-card:hover {
+  border-color: #555;
+  transform: translateX(4px);
+}
+.ticket-card.selected {
+  border-color: var(--border);
+  border-left-color: var(--primary);
+}
+.ticket-dot {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  margin-top: 3px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s;
+}
+.ticket-card.selected .ticket-dot {
+  border-color: var(--primary);
+}
+.ticket-dot-fill {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+.ticket-info {
+  flex: 1;
+}
+.ticket-name {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.ticket-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.ticket-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.ticket-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.ticket-card.selected .ticket-badge {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+.ticket-price {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text-color);
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* Submit row */
+.booking-submit-row {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.booking-note {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.f1-submit-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 16px 48px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+.f1-submit-btn:hover {
+  background: #c00500;
+}
+
+/* ── MERCHANDISE ── */
+.merch-section {
+  padding-bottom: 60px;
+}
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.card-custom {
+  background: var(--card-bg);
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  transition: transform 0.4s, border-color 0.3s;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+.card-custom:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+}
+
+/* ── AUDIO ── */
+.audio-section {
+  text-align: center;
+  padding: 20px 20px 40px;
+}
+.audio-section audio {
+  margin-top: 16px;
+  filter: invert(1);
+}
+
+/* ── SYLLABUS CTA ── */
+.syllabus-cta-section {
+  text-align: center;
+  padding: 20px 20px 60px;
+  background: var(--bg-color);
+}
+.syllabus-cta-section p {
+  color: var(--muted);
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+/* ── BACK LINK (shared across sub-pages) ── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #888;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 24px 20px;
+  font-family: 'Titillium Web', sans-serif;
+  transition: color 0.2s;
+}
+.back-link:hover {
+  color: var(--primary);
+}
+
+/* ── RACE DETAILS VIEW ── */
+.race-details-view {
+  background: var(--bg-color);
+  min-height: 100vh;
+  padding-bottom: 60px;
+  color: var(--text-color);
+}
+.rd-header {
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+.rd-header h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+.session-block {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+.session-block h3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.f1-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+}
+.f1-table th {
+  color: var(--primary);
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--primary);
+  text-align: left;
+}
+.f1-table td {
+  padding: 10px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.f1-table tr:hover td {
+  background: rgba(225, 6, 0, 0.15);
+  transition: background 0.3s;
+}
+.td-time {
+  font-family: monospace;
+  color: var(--primary);
+}
+.td-driver {
+  font-weight: 600;
+}
+
+/* ── WINNERS VIEW ── */
+.winners-view {
+  background: #0a0a0a;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+.winners-view::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: var(--primary);
+}
+.winners-header {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+.winners-header h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  color: white;
+}
+.winners-header p {
+  color: #888;
+  font-size: 15px;
+}
+.winners-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+.winner-card {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-top: 3px solid transparent;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.winner-card:hover {
+  transform: translateY(-6px);
+  border-top-color: var(--primary);
+}
+.winner-card-img {
+  height: 160px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.winner-card-body {
+  padding: 16px 18px 18px;
+}
+.year-badge {
+  float: right;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  margin-top: 2px;
+}
+.winner-name {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.arrow-btn {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--primary);
+  user-select: none;
+  background: none;
+  border: none;
+  transition: transform 0.2s;
+  font-family: 'Titillium Web', sans-serif;
+}
+.winner-details {
+  border-top: 1px solid #2a2a2a;
+  padding-top: 10px;
+  margin-top: 4px;
+  animation: fadeInUp 0.2s ease;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid #1e1e1e;
+}
+.detail-row:last-child {
+  border-bottom: none;
+}
+.detail-label {
+  color: #888;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.detail-value {
+  font-weight: 700;
+  color: white;
+}
+
+/* ── SYLLABUS VIEW ── */
+.syllabus-view {
+  background: #0a0a0a;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  color: white;
+}
+.syllabus-view::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: var(--primary);
+}
+.syllabus-header {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+.syllabus-header h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  color: white;
+}
+.syllabus-header p {
+  color: #888;
+  font-size: 15px;
+}
+.syllabus-accordion {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.syl-item {
+  margin-bottom: 12px;
+  border: 1px solid #2a2a2a;
+}
+.syl-btn {
+  width: 100%;
+  text-align: left;
+  background: #1a1a1a;
+  color: white;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Titillium Web', sans-serif;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  transition: background 0.2s;
+}
+.syl-btn.open {
+  background: var(--primary);
+}
+.syl-btn-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.syl-co-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+  min-width: 32px;
+}
+.syl-btn.open .syl-co-badge {
+  color: rgba(255, 255, 255, 0.75);
+}
+.syl-arrow {
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  transition: transform 0.3s;
+  display: inline-block;
+}
+.syl-arrow.open {
+  transform: rotate(180deg);
+}
+.syl-body {
+  background: #111;
+  padding: 16px 20px 18px 64px;
+  border-top: 1px solid #2a2a2a;
+  animation: fadeInUp 0.2s ease;
+}
+.syl-body ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.syl-body li {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #ccc;
+}
+
+.gallery-section,
+.video-section,
+.audio-section {
+  padding: 80px 8%;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 20px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.video-grid video {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.audio-section audio {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 250px;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+}
+
+.hero-content span {
+  color: #e10600;
+}
